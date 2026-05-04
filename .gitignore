@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.log
+*.pid
+*.out
+.env
+.env.*
+.DS_Store
+results/
+workspaces/
+workspace*/
+models/
+logs/
+cache/
+*.parquet.tmp
