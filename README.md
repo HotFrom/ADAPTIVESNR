@@ -1,10 +1,10 @@
-# AdaptiveSNR: Adaptive Signal-to-Noise Control for GraphRAG Retrieval
+# AdaptiveAEC: Adaptive Evidence Control for Fixed-Hop GraphRAG
 
-This repository is an anonymized review artifact for reproducing the fixed-hop GraphRAG and AdaptiveSNR experiments in the submission.
+This repository is a public backup for the fixed-hop GraphRAG and AdaptiveAEC experiments.
 
-AdaptiveSNR is a lightweight retrieval-control method for graph-based retrieval augmented generation. Instead of always expanding a graph to a fixed depth, AdaptiveSNR estimates the marginal signal-to-noise contribution of each expansion step and decides whether to retain the current hop and whether to continue exploring later hops. This separates evidence selection from continuation: a low-density hop can be skipped without immediately stopping, while persistent low-utility expansions trigger early stopping.
+AdaptiveAEC is a lightweight retrieval-control method for graph-based retrieval augmented generation. Instead of always expanding a graph to a fixed depth, AdaptiveAEC estimates the marginal evidence density of each expansion step and decides whether to retain the current hop and whether to continue exploring later hops. This separates evidence selection from continuation: a low-density hop can be skipped without immediately stopping, while persistent low-utility expansions trigger early stopping.
 
-The artifact focuses on the fixed-hop GraphRAG backbone used in the controlled experiments. It includes the shared fixed-hop runner, the AdaptiveSNR hmax=6 runner, evaluation helpers, benchmark data files, and clean reviewer-facing launch scripts.
+The repository focuses on the fixed-hop GraphRAG backbone used in the controlled experiments. It includes the shared fixed-hop runner, the AdaptiveAEC hmax=6 runner, evaluation helpers, benchmark data files, and clean launch scripts.
 
 ## Repository layout
 
@@ -34,7 +34,7 @@ The artifact focuses on the fixed-hop GraphRAG backbone used in the controlled e
 
 ## What is included
 
-- `run_fixed_hop_graphrag.py`: the main runner for both fixed-hop GraphRAG and AdaptiveSNR.
+- `run_fixed_hop_graphrag.py`: the main runner for both fixed-hop GraphRAG and AdaptiveAEC.
 - `generation_eval_fixedhop_metrics.py`: LLM-based answer correctness evaluation helper.
 - `eval_hotpotqa_em_f1.py`: HotpotQA EM/F1 evaluation helper.
 - `datasets/graphrag_bench/Datasets/`: Medical and Novel benchmark corpus/question files.
@@ -47,11 +47,11 @@ Generated logs, model checkpoints, vector-store workspaces, API keys, and result
 
 The runner operates on a prebuilt graph workspace containing entities, relations, and text chunks. For a given question, the fixed-hop baseline expands the graph for a fixed number of hops, collects candidate relations and chunks, and applies the same final context packer under fixed output caps.
 
-AdaptiveSNR uses the same graph artifacts and final packer, but controls expansion online:
+AdaptiveAEC uses the same graph artifacts and final packer, but controls expansion online:
 
 1. select seed entities from the question;
 2. expand one graph hop at a time;
-3. estimate hop-level signal, noise, marginal utility, and SNR;
+3. estimate hop-level evidence density from support and noise proxies;
 4. decide whether to retain the current hop's evidence;
 5. continue if the recent expansion history remains useful, otherwise stop;
 6. pack selected relations and chunks into the final QA context.
@@ -89,7 +89,7 @@ vdb_relationships.json
 kv_store_text_chunks.json
 ```
 
-These files are the graph/text artifacts consumed by the fixed-hop and AdaptiveSNR traversal code. If you want to reproduce full QA runs, first build these workspace artifacts with your preferred graph construction pipeline, then pass the workspace path to the runner.
+These files are the graph/text artifacts consumed by the fixed-hop and AdaptiveAEC traversal code. If you want to reproduce full QA runs, first build these workspace artifacts with your preferred graph construction pipeline, then pass the workspace path to the runner.
 
 ## Running fixed-hop GraphRAG
 
@@ -116,9 +116,9 @@ python code/fixed_hop_graphrag/run_fixed_hop_graphrag.py \
   --no_llm
 ```
 
-## Running AdaptiveSNR hmax=6
+## Running AdaptiveAEC hmax=6
 
-Retrieval-only AdaptiveSNR hmax=6:
+Retrieval-only AdaptiveAEC hmax=6:
 
 ```bash
 WORKSPACE=<path_to_workspace> \
@@ -148,6 +148,8 @@ python code/fixed_hop_graphrag/run_fixed_hop_graphrag.py \
   --no_llm
 ```
 
+The current command-line interface keeps the legacy option names `--mode adaptive_snr` and `--snr_*` for compatibility with the original experiment scripts. In the paper and documentation, this controller is referred to as AdaptiveAEC.
+
 Cost-matched compact setting used for the Medical comparison:
 
 ```bash
@@ -169,12 +171,12 @@ This corresponds to:
 | --- | --- |
 | `--fixed_hops` | Maximum graph expansion depth. |
 | `--mode fixed` | Run the fixed-hop baseline. |
-| `--mode adaptive_snr` | Run AdaptiveSNR hop-level control. |
-| `--snr_tau` | Absolute SNR/utility threshold. Higher values are stricter. |
+| `--mode adaptive_snr` | Run AdaptiveAEC hop-level control. The option name is kept for script compatibility. |
+| `--snr_tau` | Absolute density/utility threshold. Higher values are stricter. |
 | `--snr_delta` | Relative degradation tolerance. Lower values are stricter. |
 | `--snr_stop_patience` | Number of consecutive weak expansions tolerated before stopping. |
 | `--snr_min_steps` | Minimum expansion steps before stopping is allowed. |
-| `--chunk_utility_floor` | Minimum chunk-side utility used in the AdaptiveSNR decision. |
+| `--chunk_utility_floor` | Minimum chunk-side utility used in the AdaptiveAEC decision. |
 | `--entity_top_k` | Final entity cap. |
 | `--relation_top_k` | Final relation cap. |
 | `--chunk_top_k` | Final chunk cap. |
@@ -208,7 +210,7 @@ These metrics are reported because fixed output caps can hide retrieval-side sav
 
 ## Datasets
 
-This artifact includes:
+This repository includes:
 
 - GraphRAG-Bench Medical corpus/questions;
 - GraphRAG-Bench Novel corpus/questions;
@@ -216,9 +218,9 @@ This artifact includes:
 
 The full raw HotpotQA dump is not included due to size. Use the official HotpotQA source if full-data reconstruction is required.
 
-## Anonymization
+## Public release notes
 
-The repository has been cleaned for anonymous review. It removes:
+This public backup has been cleaned before release. It removes:
 
 - author names and local usernames;
 - private server addresses and ports;
@@ -226,8 +228,8 @@ The repository has been cleaned for anonymous review. It removes:
 - absolute development-machine paths;
 - logs, generated predictions, vector-store workspaces, and model checkpoints.
 
-See `docs/ANONYMIZATION.md` for details.
+See `docs/ANONYMIZATION.md` for the original cleaning checklist.
 
-## Notes for reviewers
+## Notes
 
-This artifact is designed to make the retrieval-control logic inspectable and runnable. The included scripts are intentionally minimal. Full end-to-end reproduction requires building the graph workspace artifacts before running the fixed-hop or AdaptiveSNR runner.
+This repository is designed to make the retrieval-control logic inspectable and runnable. The included scripts are intentionally minimal. Full end-to-end reproduction requires building the graph workspace artifacts before running the fixed-hop or AdaptiveAEC runner.

@@ -1,10 +1,10 @@
-# Fixed-hop GraphRAG and AdaptiveSNR Runner
+# Fixed-hop GraphRAG and AdaptiveAEC Runner
 
-This directory contains the anonymized fixed-hop GraphRAG runner used by the experiments.
+This directory contains the fixed-hop GraphRAG runner used by the AdaptiveAEC experiments.
 
 ## Core files
 
-- `run_fixed_hop_graphrag.py`: shared runner for fixed-hop and AdaptiveSNR hmax experiments.
+- `run_fixed_hop_graphrag.py`: shared runner for fixed-hop and AdaptiveAEC hmax experiments.
 - `generation_eval_fixedhop_metrics.py`: LLM-based answer correctness evaluation helper.
 - `eval_hotpotqa_em_f1.py`: HotpotQA exact-match/F1 helper.
 
@@ -16,9 +16,9 @@ The runner operates on a prebuilt KG workspace with these files:
 - `vdb_relationships.json`
 - `kv_store_text_chunks.json`
 
-These are the same artifact names produced by the LightRAG-style indexing pipeline used in the experiments. The retrieval controller in this runner does not call OpenIE or rebuild the graph; it reads the saved graph/text artifacts and applies fixed-hop or AdaptiveSNR traversal.
+These are the same artifact names produced by the LightRAG-style indexing pipeline used in the experiments. The retrieval controller in this runner does not call OpenIE or rebuild the graph; it reads the saved graph/text artifacts and applies fixed-hop or AdaptiveAEC traversal.
 
-## Main AdaptiveSNR hmax=6 command
+## Main AdaptiveAEC hmax=6 command
 
 ```bash
 python code/fixed_hop_graphrag/run_fixed_hop_graphrag.py \
@@ -37,6 +37,8 @@ python code/fixed_hop_graphrag/run_fixed_hop_graphrag.py \
   --snr_min_relations 0 \
   --snr_min_chunks 0
 ```
+
+The implementation keeps the legacy option names `--mode adaptive_snr` and `--snr_*` for compatibility with the original experiment scripts. In the paper and public documentation, the controller is referred to as AdaptiveAEC.
 
 Add `--no_llm` to run retrieval-only. For answer generation, set `LLM_API_KEY` or pass `--api_key_file` and configure `--llm_model` / `--llm_base_url` for your provider.
 
