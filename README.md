@@ -17,6 +17,7 @@ scoring, and the offline tests need only the standard library.
 ```bash
 # v2.0
 python3 scripts/verify_original_sources.py
+python3 artifacts/metaqa_table1/verify_results.py
 python3 -m unittest discover -s tests -v
 
 # v1.0
@@ -31,6 +32,7 @@ These checks run offline. See [source checksums and reproduction results](docs/O
 code/fixed_hop_graphrag/  Shared LLM runner and two evaluators
 code/metaqa/              MetaQA experiments and input loader
 versions/v1/              Equal-weight controller, runners, tests, and toy data
+artifacts/metaqa_table1/  AdaptiveAEC per-query metrics, summary, and verifier
 Evaluation/               GraphRAG-Bench evaluator dependencies
 scripts/                  Portable launchers and source verification
 tests/                    Offline source/behavior regression tests
@@ -155,6 +157,21 @@ run_config.json
 ```
 
 ## MetaQA mechanism experiment
+
+### Check the AdaptiveAEC row in Table 1
+
+The [per-query CSV](artifacts/metaqa_table1/query_metrics.csv) reports metrics for
+all 38,993 held-out questions from the October 2026 AdaptiveAEC reference run.
+Each row gives the zero-based mixed-test index, question
+ID, hop count, and nine metrics. The [verifier](artifacts/metaqa_table1/verify_results.py)
+checks the CSV and recomputes all nine means against the [summary](artifacts/metaqa_table1/summary.json)
+without downloading MetaQA or running retrieval:
+
+```bash
+python3 artifacts/metaqa_table1/verify_results.py
+```
+
+### Run retrieval from the MetaQA source data
 
 For the AdaptiveAEC row in Table 1, the launcher runs
 `run_metaqa_hyperparameter_sensitivity.py` with a single configuration.
