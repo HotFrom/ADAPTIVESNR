@@ -2,14 +2,12 @@
 
 [Paper (v2.0)](docs/AdaptiveAEC-v2.0.pdf) · [Datasets](datasets/) · [Evaluation](docs/EVALUATION_ORIGINAL.md)
 
-AdaptiveAEC decides at each hop whether to retain the current evidence, skip it
-and continue, or stop graph expansion. The first manuscript described the
-score as an equal-weight average. **AdaptiveAEC v2.0** revises the equations
-to reflect the weights and thresholds used in the original experiments.
-The retain–skip–stop design is unchanged.
+**[AdaptiveAEC v1.0](versions/v1/)** uses equal-weight averages to estimate signal
+and noise at each hop.
 
-- **[v2.0 — Experiment code](code/)** · [MetaQA settings](docs/METAQA_ORIGINAL.md) · [GraphRAG settings](#fixed-hop-graphrag-and-adaptiveaec)
-- **[v1.0 — Equal-weight implementation](versions/v1/)** · [Examples](versions/v1/examples/) · [Quick start](versions/v1/README.md#quick-verification)
+**[AdaptiveAEC v2.0](code/)** uses a parameterized scoring formula and includes
+the weights and thresholds used in the original experiments. Both versions
+share the same hop-by-hop retrieval workflow and retain–skip–stop control strategy.
 
 ## Quick verification
 
