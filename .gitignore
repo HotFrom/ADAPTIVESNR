@@ -13,3 +13,8 @@ models/
 logs/
 cache/
 *.parquet.tmp
+.venv/
+.pytest_cache/
+api_keys*.txt
+*api_key*.txt
+*.token

@@ -1,6 +1,3 @@
-numpy
-pandas
-requests
-tqdm
-openai
-pydantic
+# Retrieval, MetaQA, HotpotQA scoring, and release tests use the standard library.
+# Install these optional dependencies only for the original LLM judge evaluator.
+-r requirements-evaluation.txt

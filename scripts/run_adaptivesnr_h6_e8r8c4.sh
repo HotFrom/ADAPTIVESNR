@@ -1,26 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-WORKSPACE=${WORKSPACE:?Set WORKSPACE to a prebuilt KG workspace directory}
-QUESTIONS=${QUESTIONS:?Set QUESTIONS to a questions JSON file}
-SOURCE=${SOURCE:-Medical}
-OUT=${OUT:-results/adaptivesnr_h6_e8r8c4}
-
-python code/fixed_hop_graphrag/run_fixed_hop_graphrag.py \
-  --mode adaptive_snr \
-  --workspace "$WORKSPACE" \
-  --questions "$QUESTIONS" \
-  --output_root "$OUT" \
-  --run_name adaptivesnr_h6_e8r8c4 \
-  --source "$SOURCE" \
-  --fixed_hops 6 \
-  --entity_top_k 8 \
-  --relation_top_k 8 \
-  --chunk_top_k 4 \
-  --snr_tau 0.35 \
-  --snr_delta 0.65 \
-  --chunk_utility_floor 0.10 \
-  --snr_stop_patience 2 \
-  --snr_min_steps 0 \
-  --snr_min_relations 0 \
-  --snr_min_chunks 0
+SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+export MODE=adaptive_snr HOPS=6
+export ENTITY_TOP_K=8 RELATION_TOP_K=8 CHUNK_TOP_K=4
+export OUT=${OUT:-results/adaptivesnr_h6_e8r8c4}
+export RUN_NAME=adaptivesnr_h6_e8r8c4
+# Preserve this historical example's generation default. Set NO_LLM=1 to
+# inspect retrieval without sending requests; the normal launcher defaults off.
+export NO_LLM=${NO_LLM:-0}
+exec bash "$SCRIPT_DIR/run_graphrag_original.sh" "$@"

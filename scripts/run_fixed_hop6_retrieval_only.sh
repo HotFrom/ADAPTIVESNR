@@ -1,17 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-WORKSPACE=${WORKSPACE:?Set WORKSPACE to a prebuilt KG workspace directory}
-QUESTIONS=${QUESTIONS:?Set QUESTIONS to a questions JSON file}
-SOURCE=${SOURCE:-Medical}
-OUT=${OUT:-results/fixed_hop6_retrieval_only}
-
-python code/fixed_hop_graphrag/run_fixed_hop_graphrag.py \
-  --mode fixed \
-  --workspace "$WORKSPACE" \
-  --questions "$QUESTIONS" \
-  --output_root "$OUT" \
-  --run_name fixed_hop6 \
-  --source "$SOURCE" \
-  --fixed_hops 6 \
-  --no_llm
+SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+export MODE=fixed HOPS=6 NO_LLM=1
+export OUT=${OUT:-results/fixed_hop6_retrieval_only}
+export RUN_NAME=fixed_hop6
+exec bash "$SCRIPT_DIR/run_graphrag_original.sh" "$@"

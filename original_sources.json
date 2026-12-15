@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "restored_on": "2026-12-15",
+  "python_minimum": "3.10",
+  "previous_public_commit": "c732b7c",
+  "scientific_files_modified": false,
+  "historical_environment_lock_available": false,
+  "files": [
+    {
+      "path": "code/fixed_hop_graphrag/run_fixed_hop_graphrag.py",
+      "sha256": "5ccb1ec10b554c99655adfb26bf6579f073a917427a43d205d2e07b98a783fc7",
+      "source": "recovered_anonymous_review_artifact"
+    },
+    {
+      "path": "code/fixed_hop_graphrag/generation_eval_fixedhop_metrics.py",
+      "sha256": "7693367d4fd9fb133d93b399c9c5100964694578659d4f1f32f67ce4ca13970b",
+      "source": "recovered_anonymous_review_artifact"
+    },
+    {
+      "path": "code/fixed_hop_graphrag/eval_hotpotqa_em_f1.py",
+      "sha256": "3cc954ef8ae0ed08b16b57300de6056636be38448b4dd0bb9f25d7bc336c0260",
+      "source": "recovered_anonymous_review_artifact"
+    },
+    {
+      "path": "code/metaqa/run_metaqa_hyperparameter_sensitivity.py",
+      "sha256": "ceb67f983e8e88cbbea9d10593513fa89e1c95354aebf81158f3ffd4c94d8ba1",
+      "source": "original_metaqa_reproduction_20261028"
+    },
+    {
+      "path": "code/metaqa/run_metaqa_mixed_qtype_fixed3_hopstop.py",
+      "sha256": "0dd0eb4526fe4a48a7d4c38c8bab8e64d854af01c113517d98137532f51292b8",
+      "source": "original_metaqa_reproduction_20261028"
+    },
+    {
+      "path": "code/metaqa/run_metaqa_our_adaptive_snr_kg.py",
+      "sha256": "2ad3065ee5d909f719d6cf605d22f1b8d715fc0488ab51d54eb2e63e4cb2faf3",
+      "source": "original_metaqa_reproduction_20261028"
+    },
+    {
+      "path": "code/metaqa/inputs.py",
+      "sha256": "693698a03d940a68f482ff98af6f4d82611f3b5b64414baa16c43df504434600",
+      "source": "original_metaqa_reproduction_20261028"
+    },
+    {
+      "path": "Evaluation/metrics/__init__.py",
+      "sha256": "5cdd3923d9847c089b0850444337a88dbe1e5f5adbeb20cf919a14742bdb22e8",
+      "source": "original_evaluation_tree_and_two_frozen_vendor_snapshots"
+    },
+    {
+      "path": "Evaluation/metrics/answer_accuracy.py",
+      "sha256": "375d5eb89707c4d7f3015573e11dac636ad6a9203ce970387902b96d62dcfe8b",
+      "source": "original_evaluation_tree_and_two_frozen_vendor_snapshots"
+    },
+    {
+      "path": "Evaluation/metrics/context_relevance.py",
+      "sha256": "631af99540a042aa170478b65d5f143b73d1cac0706a5ab02df4cec5dc508984",
+      "source": "original_evaluation_tree_and_two_frozen_vendor_snapshots"
+    },
+    {
+      "path": "Evaluation/metrics/context_relevance_v2.py",
+      "sha256": "87081096bafbec99e58006c5e7803968737fc6daf33540ad330966ccff4780ac",
+      "source": "original_evaluation_tree_and_two_frozen_vendor_snapshots"
+    },
+    {
+      "path": "Evaluation/metrics/coverage.py",
+      "sha256": "d0019ef32dd3d352e7f895b030c18aa31b85cbf40907dee34c2a6779eaf6f5b9",
+      "source": "original_evaluation_tree_and_two_frozen_vendor_snapshots"
+    },
+    {
+      "path": "Evaluation/metrics/evidence_recall.py",
+      "sha256": "7fdf6115ac009453843b64f3c447267fc39ccf0847215736967e32ec6fc58ff6",
+      "source": "original_evaluation_tree_and_two_frozen_vendor_snapshots"
+    },
+    {
+      "path": "Evaluation/metrics/faithfulness.py",
+      "sha256": "9f4c127edbb673b516228e5bf991f02fc8b7f800a0d27e7cce249d06402158eb",
+      "source": "original_evaluation_tree_and_two_frozen_vendor_snapshots"
+    },
+    {
+      "path": "Evaluation/metrics/rouge.py",
+      "sha256": "d93ef904bc13bc798c740cfff08ebe1fc56318b90bfd058b31d169888eb2de5c",
+      "source": "original_evaluation_tree_and_two_frozen_vendor_snapshots"
+    },
+    {
+      "path": "Evaluation/metrics/utils.py",
+      "sha256": "f461b55bc5c4a63b5d36a1edc27ced9e42a5041b2bb38000ba375cc7b25acc66",
+      "source": "original_evaluation_tree_and_two_frozen_vendor_snapshots"
+    },
+    {
+      "path": "Evaluation/llm/__init__.py",
+      "sha256": "a4be78b8d4972a02ecbb68caab57ded9396478ee3c0d48fdf0a83ee5f93687cc",
+      "source": "original_evaluation_tree_and_two_frozen_vendor_snapshots"
+    },
+    {
+      "path": "Evaluation/llm/ollama_client.py",
+      "sha256": "8f7c4d0e242cfa84bcd0acea0a5ccb36974974a03007fa0d9e17569edf508b95",
+      "source": "original_evaluation_tree_and_two_frozen_vendor_snapshots"
+    }
+  ]
+}

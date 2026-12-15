@@ -1,0 +1,14 @@
+# Optional dependencies for the unchanged historical GraphRAG-Bench evaluator.
+# No original environment lock was recovered, so version pins are not invented.
+numpy
+datasets
+langchain-core
+langchain-openai
+langchain-community
+langchain-ollama
+pydantic
+aiohttp
+json5
+json-repair
+rouge-score
+sentence-transformers

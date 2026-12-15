@@ -1,6 +1,8 @@
 # Fixed-hop GraphRAG and AdaptiveAEC Runner
 
-This directory contains the fixed-hop GraphRAG runner used by the AdaptiveAEC experiments.
+This directory contains the recovered historical runner and original evaluators,
+preserved byte for byte. See the repository README and
+`docs/ORIGINAL_IMPLEMENTATION.md` for checksums and the restoration boundary.
 
 ## Core files
 
@@ -41,6 +43,18 @@ python code/fixed_hop_graphrag/run_fixed_hop_graphrag.py \
 The implementation keeps the legacy option names `--mode adaptive_snr` and `--snr_*` for compatibility with the original experiment scripts. In the paper and public documentation, the controller is referred to as AdaptiveAEC.
 
 Add `--no_llm` to run retrieval-only. For answer generation, set `LLM_API_KEY` or pass `--api_key_file` and configure `--llm_model` / `--llm_base_url` for your provider.
+
+Do not pass `--llm_api_key`: the original runner serializes CLI arguments into
+its output configuration. Use an environment variable or an external key file.
+`--source` is an output label, not a question filter or a graph router. For Novel
+or per-question graphs, invoke the same runner with matching questions and
+workspace. Retained hops do not reset the cumulative skip counter.
+
+The legacy `snr_min_relations`, `snr_min_chunks`, and `chunk_utility_floor` fields
+remain in the original CLI but do not affect its active hop-level path.
+The root `Evaluation/` dependency modules and `requirements-evaluation.txt`
+are required for the GraphRAG-Bench LLM evaluator; the retrieval runner and
+HotpotQA evaluator themselves use only the standard library.
 
 ## Cost-matched compact setting
 
