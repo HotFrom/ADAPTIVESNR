@@ -1,22 +1,29 @@
 {
   "dataset_name": "hotpotqa",
-  "variant": "dev_fullwiki_sample2000_seed42",
-  "source_file": "<OFFICIAL_HOTPOTQA_DEV_FULLWIKI_JSON>",
+  "variant": "dev_fullwiki_sample2000_seed42_per_question_context_nonempty",
+  "source_file": "hotpot_dev_fullwiki_v1.json",
   "split": "dev_fullwiki",
   "seed": 42,
   "original_count": 7405,
+  "eligible_nonempty_context_count": 7395,
   "sample_count": 2000,
-  "corpus_name": "HotpotQA-Dev-Sample2000-Seed42",
-  "corpus_rows": 1,
-  "unique_context_titles": 19244,
-  "corpus_characters": 11447898,
-  "missing_titles": [],
-  "raw_sample_sha256": "8cdfd9c7bb5a85c7dd39bdd4d1fb930f4efb0b376d13d895932a5fe882923a3e",
+  "corpus_rows": 2000,
+  "questions_rows": 2000,
+  "corpus_source_mapping": "one corpus row per question; question.source == corpus.corpus_name",
+  "empty_context_rows": 0,
+  "avg_context_docs_per_question": 9.9655,
+  "min_context_docs_per_question": 1,
+  "max_context_docs_per_question": 10,
+  "total_context_characters": 12117007,
+  "avg_context_characters_per_question": 6058.5035,
+  "raw_sample_sha256": "3ae0e71008932ce5a958499b0be58e8a2c695705f8fa5b91d83beab8f45960e8",
   "question_ids_first5": [
     "HotpotQA-5adbf0a255429947ff17385a",
     "HotpotQA-5a8e3ea95542995a26add48d",
     "HotpotQA-5a8db19d5542994ba4e3dd00",
     "HotpotQA-5ab56e32554299637185c594",
     "HotpotQA-5ab29c24554299449642c932"
-  ]
+  ],
+  "ordered_question_ids_sha256": "29391d40d1a7ad3ab094519f2d903ca161e6e7d8fa6700308b058155131c37fe",
+  "ordered_question_ids_encoding": "UTF-8; each question id followed by LF, including the final id"
 }

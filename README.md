@@ -1,4 +1,20 @@
-# AdaptiveAEC: Adaptive Evidence Control for Fixed-Hop GraphRAG
+# AdaptiveAEC v2.0: Adaptive Evidence Control for Fixed-Hop GraphRAG
+
+**Second edition** · [Revised paper (PDF)](docs/AdaptiveAEC-v2.0.pdf) · [HotpotQA evaluation data](datasets/hotpotqa_sample2000/)
+
+AdaptiveAEC v2.0 is the second version of the authors' manuscript and
+reproducibility materials. It corrects the description of the scoring rules
+and the released HotpotQA sample. The retrieval and evaluation code is unchanged.
+
+- **Paper:** Section 3.4 now describes the weighted scores used in the original
+  implementation, including the unclipped MetaQA noise term and the 0.20
+  signed-utility threshold. See the [MetaQA settings](docs/METAQA_ORIGINAL.md).
+- **Data:** The 2,000 HotpotQA question IDs match the archived evaluation
+  records in order. Each question has its own context. The
+  [previous pooled sample](https://github.com/HotFrom/ADAPTIVESNR/tree/f37ceec6b6fd37bce90b32ce8559871121707bd8/datasets/hotpotqa_sample2000)
+  used a different selection and should not be used to reproduce Table 5.
+
+## Original implementation
 
 This repository publishes the recovered historical implementation, not a
 reimplementation of the equations from the manuscript. The original LLM
@@ -36,8 +52,8 @@ code/metaqa/              Original MetaQA experiment files and input loader
 Evaluation/               Original evaluator dependency modules
 scripts/                  Portable launchers and source verification
 tests/                    Offline source/behavior regression tests
-datasets/                 Previously released Medical, Novel, and HotpotQA data
-docs/                     Provenance and exact execution boundaries
+datasets/                 Medical, Novel, and per-question HotpotQA data
+docs/                     Revised paper, provenance, and execution instructions
 ```
 
 ## Fixed-hop GraphRAG and AdaptiveAEC
@@ -99,11 +115,16 @@ model, graph, prompt, or parameter rather than reusing incompatible predictions.
 `--source` labels output; it does **not** filter the questions or choose a
 different graph. The provided Novel question file has 2,010 rows across 20 book
 sources. Split questions by book and run each subset with that book's graph.
-For a per-question HotpotQA graph, use the graph belonging to that question.
 Do not pass a whole multi-graph question file to one arbitrary graph workspace.
 The same shared original runner is used for every graph; no alternate scorer or
 packer is introduced. Evaluate per-source outputs without silently merging or
 deduplicating question IDs across books.
+
+For **HotpotQA**, pair each [question](datasets/hotpotqa_sample2000/Datasets/Questions/hotpotqa_questions.json)
+with the [corpus row](datasets/hotpotqa_sample2000/Datasets/Corpus/hotpotqa.json)
+whose `corpus_name` equals the question's `source` (also its `id`). With the
+full question file, set `START_INDEX` to the zero-based **sample row**, `LIMIT=1`,
+`SOURCE` to that question's ID, and `WORKSPACE` to its prebuilt graph.
 
 ### Generation and credentials
 
@@ -213,8 +234,14 @@ claim that historical model outputs are reproducible.
 
 ## Data and release boundaries
 
-Previously published benchmark corpus/question files are retained unchanged
-under their original licenses. This update adds no model weights, graph
-workspaces, API credentials, predictions, or new benchmark results.
-The scientific source hashes, not a renamed method or a rewritten formula,
-define the reference implementation.
+The [HotpotQA sample](datasets/hotpotqa_sample2000/hotpotqa_dev_sample2000_seed42_metadata.json)
+comes from the fullwiki development split (`hotpot_dev_fullwiki_v1.json`).
+Of 7,405 rows, 7,395 had nonempty contexts. We sampled 2,000 eligible indices
+without replacement using Python's `random.Random(42).sample`, then sorted them
+in ascending order. [These indices](datasets/hotpotqa_sample2000/raw/sample_indices_seed42.json)
+are zero-based positions in the **original 7,405 rows**, not in the filtered
+list or the released sample.
+
+Medical and Novel are unchanged. Dataset components retain their original
+licenses. This release does not include model weights, graph workspaces,
+credentials, predictions, or new benchmark results.
