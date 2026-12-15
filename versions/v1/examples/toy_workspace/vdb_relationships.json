@@ -1,0 +1,25 @@
+{
+  "data": [
+    {
+      "__id__": "relation-1",
+      "src_id": "DRUG_ALPHA",
+      "tgt_id": "PROTEIN_BRIDGE",
+      "content": "Drug Alpha interacts with Protein Bridge.",
+      "source_id": "chunk-1"
+    },
+    {
+      "__id__": "relation-2",
+      "src_id": "PROTEIN_BRIDGE",
+      "tgt_id": "DISEASE_X",
+      "content": "Protein Bridge is associated with Disease X.",
+      "source_id": "chunk-2"
+    },
+    {
+      "__id__": "relation-3",
+      "src_id": "DISEASE_X",
+      "tgt_id": "CLINICAL_MARKER",
+      "content": "Disease X has a clinical marker.",
+      "source_id": "chunk-3"
+    }
+  ]
+}

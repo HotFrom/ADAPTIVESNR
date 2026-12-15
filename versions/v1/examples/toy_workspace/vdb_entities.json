@@ -1,0 +1,24 @@
+{
+  "data": [
+    {
+      "entity_name": "DRUG_ALPHA",
+      "content": "Drug Alpha",
+      "source_id": "chunk-1"
+    },
+    {
+      "entity_name": "PROTEIN_BRIDGE",
+      "content": "Protein Bridge",
+      "source_id": "chunk-1<SEP>chunk-2"
+    },
+    {
+      "entity_name": "DISEASE_X",
+      "content": "Disease X",
+      "source_id": "chunk-2<SEP>chunk-3"
+    },
+    {
+      "entity_name": "CLINICAL_MARKER",
+      "content": "Clinical Marker",
+      "source_id": "chunk-3"
+    }
+  ]
+}

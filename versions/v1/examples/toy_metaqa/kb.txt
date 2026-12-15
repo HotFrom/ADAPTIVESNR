@@ -1,0 +1,4 @@
+Movie_A|directed_by|Director_X
+Movie_B|directed_by|Director_X
+Movie_B|starred_actors|Actor_Y
+Movie_C|has_genre|Genre_Z

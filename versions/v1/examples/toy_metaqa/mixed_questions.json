@@ -1,0 +1,26 @@
+[
+  {
+    "id": "toy-metaqa-setup",
+    "question": "Who directed [Movie_A]?",
+    "topic_entity": "Movie_A",
+    "qtype": "movie_to_director",
+    "answer": ["Director_X"],
+    "hop": 1
+  },
+  {
+    "id": "toy-metaqa-2hop",
+    "question": "Which movies have the same director as [Movie_A]?",
+    "topic_entity": "Movie_A",
+    "qtype": "movie_to_director_to_movie",
+    "answer": ["Movie_A", "Movie_B"],
+    "hop": 2
+  },
+  {
+    "id": "toy-metaqa-3hop",
+    "question": "Which actors appear in movies sharing the director of [Movie_A]?",
+    "topic_entity": "Movie_A",
+    "qtype": "movie_to_director_to_movie_to_actor",
+    "answer": ["Actor_Y"],
+    "hop": 3
+  }
+]

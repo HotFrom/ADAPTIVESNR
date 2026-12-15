@@ -1,0 +1,14 @@
+{
+  "chunk-1": {
+    "content": "Drug Alpha interacts with Protein Bridge.",
+    "tokens": 7
+  },
+  "chunk-2": {
+    "content": "Protein Bridge is associated with Disease X.",
+    "tokens": 8
+  },
+  "chunk-3": {
+    "content": "Disease X has a downstream clinical marker.",
+    "tokens": 8
+  }
+}

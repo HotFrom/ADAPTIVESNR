@@ -1,0 +1,9 @@
+[
+  {
+    "id": "toy-1",
+    "source": "Toy",
+    "question": "What disease is connected to Drug Alpha through Protein Bridge?",
+    "answer": "Disease X",
+    "question_type": "multi-hop"
+  }
+]

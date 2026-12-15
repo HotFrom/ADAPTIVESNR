@@ -1,55 +1,39 @@
 # AdaptiveAEC v2.0: Adaptive Evidence Control for Fixed-Hop GraphRAG
 
-**Second edition** · [Revised paper (PDF)](docs/AdaptiveAEC-v2.0.pdf) · [HotpotQA evaluation data](datasets/hotpotqa_sample2000/)
+[Paper (v2.0)](docs/AdaptiveAEC-v2.0.pdf) · [Datasets](datasets/) · [Evaluation](docs/EVALUATION_ORIGINAL.md)
 
-AdaptiveAEC v2.0 is the second version of the authors' manuscript and
-reproducibility materials. It corrects the description of the scoring rules
-and the released HotpotQA sample. The retrieval and evaluation code is unchanged.
+AdaptiveAEC decides at each hop whether to retain the current evidence, skip it
+and continue, or stop graph expansion. The first manuscript described the
+score as an equal-weight average. **AdaptiveAEC v2.0** revises the equations
+to reflect the weights and thresholds used in the original experiments.
+The retain–skip–stop design is unchanged.
 
-- **Paper:** Section 3.4 now describes the weighted scores used in the original
-  implementation, including the unclipped MetaQA noise term and the 0.20
-  signed-utility threshold. See the [MetaQA settings](docs/METAQA_ORIGINAL.md).
-- **Data:** The 2,000 HotpotQA question IDs match the archived evaluation
-  records in order. Each question has its own context. The
-  [previous pooled sample](https://github.com/HotFrom/ADAPTIVESNR/tree/f37ceec6b6fd37bce90b32ce8559871121707bd8/datasets/hotpotqa_sample2000)
-  used a different selection and should not be used to reproduce Table 5.
+- **[v2.0 — Experiment code](code/)** · [MetaQA settings](docs/METAQA_ORIGINAL.md) · [GraphRAG settings](#fixed-hop-graphrag-and-adaptiveaec)
+- **[v1.0 — Equal-weight implementation](versions/v1/)** · [Examples](versions/v1/examples/) · [Quick start](versions/v1/README.md#quick-verification)
 
-## Original implementation
-
-This repository publishes the recovered historical implementation, not a
-reimplementation of the equations from the manuscript. The original LLM
-retrieval/generation runner, its two evaluators, and the recovered MetaQA
-scientific files are preserved byte for byte. New scripts only supply portable
-paths and explicit launch settings.
-
-The existing public LLM runner was already the recovered `5ccb1ec1...` version.
-The restoration adds the missing evaluation dependencies, the original MetaQA
-entrypoint, source checksums, and offline regression tests; it does not replace
-that correct runner with the later equation-only support package.
-
-See [source identity and restoration scope](docs/ORIGINAL_IMPLEMENTATION.md),
-[original MetaQA protocol](docs/METAQA_ORIGINAL.md), and
-[original GraphRAG-Bench evaluation](docs/EVALUATION_ORIGINAL.md).
-
-## Verify the original code
+## Quick verification
 
 Use **Python 3.10 or newer**. Retrieval-only runs, MetaQA, HotpotQA lexical
 scoring, and the offline tests need only the standard library.
 
 ```bash
+# v2.0
 python3 scripts/verify_original_sources.py
 python3 -m unittest discover -s tests -v
+
+# v1.0
+bash versions/v1/scripts/run_smoke_test.sh
 ```
 
-These checks do not call a model API, download a model, or evaluate a real
-benchmark. `original_sources.json` records the SHA256 of each preserved source.
+These checks run offline. See [source checksums and reproduction results](docs/ORIGINAL_IMPLEMENTATION.md).
 
 ## Repository layout
 
 ```text
-code/fixed_hop_graphrag/  Original shared LLM runner and two evaluators
-code/metaqa/              Original MetaQA experiment files and input loader
-Evaluation/               Original evaluator dependency modules
+code/fixed_hop_graphrag/  Shared LLM runner and two evaluators
+code/metaqa/              MetaQA experiments and input loader
+versions/v1/              Equal-weight controller, runners, tests, and toy data
+Evaluation/               GraphRAG-Bench evaluator dependencies
 scripts/                  Portable launchers and source verification
 tests/                    Offline source/behavior regression tests
 datasets/                 Medical, Novel, and per-question HotpotQA data
@@ -58,7 +42,7 @@ docs/                     Revised paper, provenance, and execution instructions
 
 ## Fixed-hop GraphRAG and AdaptiveAEC
 
-Both modes execute the same unchanged historical file:
+Both modes use the same runner:
 `code/fixed_hop_graphrag/run_fixed_hop_graphrag.py`.
 
 The required prebuilt graph workspace contains:
@@ -110,15 +94,12 @@ prefix, set `START_INDEX` explicitly and use the same split in both conditions.
 Resume is opt-in with `RESUME=1`; use a new output directory after changing any
 model, graph, prompt, or parameter rather than reusing incompatible predictions.
 
-### Multi-graph datasets: do not confuse source labels with routing
+### Choosing the graph for each question
 
 `--source` labels output; it does **not** filter the questions or choose a
 different graph. The provided Novel question file has 2,010 rows across 20 book
 sources. Split questions by book and run each subset with that book's graph.
-Do not pass a whole multi-graph question file to one arbitrary graph workspace.
-The same shared original runner is used for every graph; no alternate scorer or
-packer is introduced. Evaluate per-source outputs without silently merging or
-deduplicating question IDs across books.
+Use the book and question ID together to distinguish repeated IDs across books.
 
 For **HotpotQA**, pair each [question](datasets/hotpotqa_sample2000/Datasets/Questions/hotpotqa_questions.json)
 with the [corpus row](datasets/hotpotqa_sample2000/Datasets/Corpus/hotpotqa.json)
@@ -153,14 +134,13 @@ The legacy `run_adaptivesnr_h6_e8r8c4.sh` is a compact **8/8/4-cap variant**,
 not the default profile above; it generates answers unless `NO_LLM=1` is set.
 The other two legacy shell names remain compatible retrieval-only entrypoints.
 
-### What the original controller actually does
+### Frontier control
 
 The active adaptive branch scores each exposed hop, retains or skips its
 evidence, and continues until its cumulative skip budget is exhausted or the
 graph/max-hop condition ends expansion. Retained frontiers do not reset the
-skip count. The historical relation order, fixed relation/chunk packer,
-minimum-chunk fallback, best-relation fallback, prompt, and error handling are
-preserved, not replaced with the later equation-only controller.
+skip count. Fixed and adaptive runs share the relation order, context packer,
+fallbacks, and generation prompt.
 
 `snr_min_relations`, `snr_min_chunks`, and `chunk_utility_floor` are legacy
 CLI fields; the active hop-level `retrieve_context` path does not call the old
@@ -176,12 +156,10 @@ summary.json
 run_config.json
 ```
 
-## Original MetaQA mechanism experiment
+## MetaQA mechanism experiment
 
-The correct paper-row entrypoint is the unchanged
-`run_metaqa_hyperparameter_sensitivity.py` with a **single configuration**.
-The other two historical experiment files provide its required functions; their
-older standalone modes are not substitutes for this entrypoint.
+For the AdaptiveAEC row in Table 1, the launcher runs
+`run_metaqa_hyperparameter_sensitivity.py` with a single configuration.
 
 Obtain the original MetaQA data separately, then:
 
@@ -197,15 +175,10 @@ bash scripts/run_metaqa_original.sh
 This preserves the original 39,093-question interleaving and exclusion of the
 first 100 questions, leaving 38,993 held-out questions, with
 `tau=.05, delta=.95, patience=2, H=3, utility_lambda=.20`.
-The original weighted signal, fixed mass normalization, and signed-utility
-guard remain intact. They are **not** replaced by equal weights or a no-guard
-reconstruction. The 75-configuration grid is available through
+The [MetaQA protocol](docs/METAQA_ORIGINAL.md) gives the signal weights,
+mass normalization, and signed-utility threshold. Run the 75-configuration grid with
 `scripts/run_metaqa_sensitivity_original.sh`; neither launcher imposes a
-question limit. See [the full protocol](docs/METAQA_ORIGINAL.md).
-
-The recorded original-row reproduction is documented in
-[the restoration record](docs/ORIGINAL_IMPLEMENTATION.md). Those historical
-results are not represented as a new benchmark run in this update.
+question limit.
 
 ## Evaluation
 
@@ -224,15 +197,14 @@ python3 -m pip install -r requirements-evaluation.txt
 bash scripts/eval_graphrag_original.sh --help
 ```
 
-Its original `Evaluation.metrics` and `Evaluation.llm` dependencies are now
-included. The launcher explicitly selects the historical judge model and
-`bge-m3`, rather than the evaluator parser's different defaults. The embedding
-model must already exist locally. See
-[the evaluator instructions](docs/EVALUATION_ORIGINAL.md) before sending any
-API requests. Dependency installation alone is not an environment freeze or a
-claim that historical model outputs are reproducible.
+The launcher sets the judge model and uses a local copy of `bge-m3`.
+See [evaluation settings and setup](docs/EVALUATION_ORIGINAL.md) for details.
 
-## Data and release boundaries
+## Datasets
+
+The repository includes [GraphRAG-Bench Medical and Novel](datasets/graphrag_bench/)
+and the [per-question HotpotQA sample for Table 5](datasets/hotpotqa_sample2000/).
+Download MetaQA separately using the [data preparation instructions](docs/METAQA_ORIGINAL.md#public-data-and-original-question-order).
 
 The [HotpotQA sample](datasets/hotpotqa_sample2000/hotpotqa_dev_sample2000_seed42_metadata.json)
 comes from the fullwiki development split (`hotpot_dev_fullwiki_v1.json`).
@@ -242,6 +214,8 @@ in ascending order. [These indices](datasets/hotpotqa_sample2000/raw/sample_indi
 are zero-based positions in the **original 7,405 rows**, not in the filtered
 list or the released sample.
 
-Medical and Novel are unchanged. Dataset components retain their original
-licenses. This release does not include model weights, graph workspaces,
-credentials, predictions, or new benchmark results.
+The [earlier pooled sample](https://github.com/HotFrom/ADAPTIVESNR/tree/f37ceec6b6fd37bce90b32ce8559871121707bd8/datasets/hotpotqa_sample2000)
+contains a different set of questions. Use the per-question sample above for Table 5.
+
+Datasets retain their original licenses. Supply prebuilt graph workspaces and
+model access separately.
